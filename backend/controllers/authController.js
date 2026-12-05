@@ -73,14 +73,12 @@ export const getUserProfile = asyncHandler(async (req, res) => {
 });
 
 // @desc    Logout user / clear cookie
-export const logoutUser = asyncHandler(async (req, res) => {
-    // 💡 CLEAR THE COOKIE ON LOGOUT
-    res.cookie('token', '', {
-        httpOnly: true,
-        expires: new Date(0),
-    });
-    res.status(200).json({ success: true, message: 'Logout successful' });
-});
+  res.cookie('token', '', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV !== 'development',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    expires: new Date(0),
+  });
 
 // --- PASSWORD RESET FLOW ---
 export const forgotPassword = asyncHandler(async (req, res) => {
