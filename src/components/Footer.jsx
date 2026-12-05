@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -9,20 +10,24 @@ const Footer = () => {
         <div>
           <h2 className="text-2xl font-bold text-white mb-4">TravelHub</h2>
           <p>
-            Your one-stop platform for flights, hotels, food, rides, tickets, and unforgettable trips.
+            Your one-stop platform for hotels, places, food, rides, tickets, and unforgettable trips.
           </p>
         </div>
 
         {/* Quick Links */}
         <div>
           <h3 className="text-lg font-semibold text-white mb-4">Quick Links</h3>
-          <ul className="space-y-2">
-            <li><a href="/" className="hover:text-white">Home</a></li>
-            <li><a href="/tickets" className="hover:text-white">Tickets</a></li>
-            <li><a href="/tripwizard" className="hover:text-white">TripWizard</a></li>
-            <li><a href="/about" className="hover:text-white">About</a></li>
-            <li><a href="/contact" className="hover:text-white">Contact</a></li>
-          </ul>
+<ul className="space-y-2">
+  <li><Link to="/" className="hover:text-white">Home</Link></li>
+  <li><Link to="/hotels" className="hover:text-white">Hotels</Link></li>
+  <li><Link to="/places" className="hover:text-white">Places</Link></li>
+  <li><Link to="/food" className="hover:text-white">Food</Link></li>
+  <li><Link to="/rides" className="hover:text-white">Rides</Link></li>
+  <li><Link to="/tickets" className="hover:text-white">Tickets</Link></li>
+  <li><Link to="/tripwizard" className="hover:text-white">TripWizard</Link></li>
+  <li><Link to="/about" className="hover:text-white">About</Link></li>
+  <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+</ul>
         </div>
 
         {/* Newsletter */}
