@@ -71,14 +71,16 @@ export const getUserProfile = asyncHandler(async (req, res) => {
     if (user) { res.json(user); }
     else { res.status(404); throw new Error('User not found'); }
 });
-
 // @desc    Logout user / clear cookie
-  res.cookie('token', '', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV !== 'development',
-    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-    expires: new Date(0),
-  });
+export const logoutUser = asyncHandler(async (req, res) => {
+    res.cookie('token', '', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV !== 'development',
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        expires: new Date(0),
+    });
+    res.status(200).json({ success: true, message: 'Logout successful' });
+});
 
 // --- PASSWORD RESET FLOW ---
 export const forgotPassword = asyncHandler(async (req, res) => {
