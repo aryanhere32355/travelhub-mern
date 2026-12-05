@@ -1,12 +1,44 @@
-# React + Vite
+# TravelHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full-stack travel platform for discovering places, hotels, food and rides, with role-based admin controls.
 
-Currently, two official plugins are available:
+## Features
+- User auth (register, login, forgot/reset password, email verification)
+- Role-based access: admin, editor, deleter, user
+- CRUD for places, hotels, food, rides and tickets
+- Image upload (base64) and search
+- Trip planning wizard
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- **Frontend:** React, Vite, Tailwind CSS, Axios
+- **Backend:** Node.js, Express
+- **Database:** MongoDB, Mongoose
 
-## Expanding the ESLint configuration
+## Setup
+1. Clone the repo
+git clone https://github.com/aryanhere32355/travelhub-fullstack.git
+cd travelhub-fullstack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Backend
+
+cd backend
+npm install
+cp .env.example .env # fill in your values
+node seeder.js
+npm run dev
+
+3. Frontend (new terminal, from project root)
+
+npm install
+npm run dev
+
+## Environment Variables
+See `backend/.env.example`.
+
+## Roles
+| Role | Permissions |
+|------|-------------|
+| admin | add, edit, delete |
+| editor | add |
+| deleter | delete |
+| user | view only |
