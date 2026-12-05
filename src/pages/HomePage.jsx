@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import heroImage from "../assets/homepage.png";
 import { Search, Star, Map, Compass } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HomePage = () => {
   const [position, setPosition] = useState({ x: "50%", y: "50%" });
@@ -104,6 +105,8 @@ const HomePage = () => {
       </section>
 
       {/* Features */}
+            {/* Quick Links */}
+      {/* Features */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-12">Why Choose TravelHub?</h2>
@@ -126,6 +129,8 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* Quick Links */}
     </div>
   );
 };
