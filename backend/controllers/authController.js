@@ -76,7 +76,7 @@ export const logoutUser = asyncHandler(async (req, res) => {
     res.cookie('token', '', {
         httpOnly: true,
         secure: process.env.NODE_ENV !== 'development',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+        sameSite:'lax',
         expires: new Date(0),
     });
     res.status(200).json({ success: true, message: 'Logout successful' });
